@@ -1,0 +1,93 @@
+﻿<Window x:Class="EstoquePerfumes.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Login - Estoque de Perfumes"
+        Height="600" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+
+    <Grid Margin="0">
+        <!-- Área principal centralizada -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Cartão central -->
+        <Border Background="White"
+                Width="400"
+                Padding="30"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                CornerRadius="10"
+                BorderBrush="#CCCCCC"
+                BorderThickness="1">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+                <!-- Logo -->
+                <Image Source="/Imagens/logo.jpg"
+                       Width="120" Height="120" Margin="0,0,0,15"
+                       Stretch="Uniform"/>
+
+                <!-- Título -->
+                <TextBlock Text="Login"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="#333"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,25"/>
+
+                <!-- Campo Email -->
+                <TextBlock Text="Email:" Foreground="#333" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtEmail"
+                         Height="30"
+                         Background="#FFF"
+                         BorderBrush="#B3E0C6"
+                         BorderThickness="1"
+                         Margin="0,0,0,15"/>
+
+                <!-- Campo Senha -->
+                <TextBlock Text="Senha:" Foreground="#333" FontWeight="Bold" Margin="0,0,0,5"/>
+                <PasswordBox x:Name="txtSenha"
+                             Height="30"
+                             Background="#FFF"
+                             BorderBrush="#B3E0C6"
+                             BorderThickness="1"
+                             Margin="0,0,0,25"/>
+
+                <!-- Botão Entrar -->
+                <Button Content="Entrar"
+                        Width="150"
+                        Height="35"
+                        Background="#B3E0C6"
+                        Foreground="#333"
+                        FontWeight="Bold"
+                        BorderBrush="#B3E0C6"
+                        BorderThickness="1"
+                        Cursor="Hand"
+                        Click="Button_Click"
+                        HorizontalAlignment="Center"
+                        Margin="0,10,0,0">
+                    <Button.Triggers>
+                        <EventTrigger RoutedEvent="MouseEnter">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <ColorAnimation Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)"
+                                                    To="#A0D8B0" Duration="0:0:0.2"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                        <EventTrigger RoutedEvent="MouseLeave">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <ColorAnimation Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)"
+                                                    To="#B3E0C6" Duration="0:0:0.2"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Button.Triggers>
+                </Button>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
